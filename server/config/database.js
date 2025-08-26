@@ -1,15 +1,17 @@
 const { Sequelize } = require('sequelize');
-require('dotenv').config();
+const allConfigs = require('./config');
+const nodeEnv = process.env.NODE_ENV || 'development';
+const envConfig = allConfigs[nodeEnv] || allConfigs.development;
 
 const sequelize = new Sequelize(
-  process.env.DB_NAME || 'online_learning_platform',
-  process.env.DB_USER || 'root',
-  process.env.DB_PASSWORD || '',
+  envConfig.database,
+  envConfig.username,
+  envConfig.password,
   {
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 3306,
-    dialect: 'mysql',
-    logging: process.env.NODE_ENV === 'development' ? console.log : false,
+    host: envConfig.host,
+    port: envConfig.port,
+    dialect: envConfig.dialect || 'mysql',
+    logging: nodeEnv === 'development' ? console.log : false,
     pool: {
       max: 10,
       min: 0,

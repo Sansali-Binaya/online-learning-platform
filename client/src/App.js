@@ -34,6 +34,9 @@ import AdminSettings from './pages/admin/AdminSettings';
 import NotFoundPage from './pages/NotFoundPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 
+// Test Pages
+import PaymentTestPage from './pages/PaymentTestPage';
+
 // Loading Component
 import LoadingSpinner from './components/common/LoadingSpinner';
 import ErrorBoundary from './components/common/ErrorBoundary';
@@ -102,6 +105,10 @@ const AppContent = () => {
                 <LandingPage />
               </PublicRoute>
             }
+          />
+          <Route
+            path="/test-payment"
+            element={<PaymentTestPage />}
           />
           <Route
             path="/login"
